@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Filter UI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+  <style>
+    body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+}
+.main-flex {
+  display: flex;
+  gap: 32px;
+  margin: 40px 32px;
+  align-items: flex-start;
+  justify-content: center;
+}
+.filter-panel {
+  background: #f9fbff;
+  border-radius: 16px;
+  padding: 20px 24px 32px 24px;
+  box-shadow: 0 2px 16px #ddd;
+  min-width: 380px;
+  max-width: 380px;
+}
+.filter-group {
+  margin-bottom: 18px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+.filter-group:last-child {
+  border-bottom: none;
+}
+.filter-group label {
+  font-weight: 550;
+  display: block;
+  margin-bottom: 6px;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+.brand-row label {
+  min-width: 90px;
+}
+.slider-labels {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 170px;
+  height: 4px;
+  background: #1ad4bf;
+  border-radius: 3px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #222;
+  cursor: pointer;
+  border: 2px solid #1ad4bf;
+}
+.apply-btn {
+  background: #1ad4bf;
+  color: white;
+  border: none;
+  padding: 10px 38px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1.1em;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.apply-btn:hover {
+  background: #149c92;
+}
+.related-panel {
+  background: #f9fbff;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 16px #ddd;
+  min-width: 330px;
+  max-width: 330px;
+  max-height: 620px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.related-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  font-size: 1.18em;
+  font-weight: 550;
+}
+.view-all-link {
+  color: #1ad4bf;
+  text-decoration: none;
+  font-size: 0.95em;
+  font-weight: bold;
+}
+.related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.related-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px #e0e0e0;
+  display: flex;
+  align-items: flex-start;
+  padding: 14px 10px;
+  gap: 12px;
+}
+.related-img {
+  width: 105px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #d6eaff;
+}
+.related-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.related-title {
+  font-size: 1.09em;
+  font-weight: bold;
+}
+.related-price {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+.related-details {
+  font-size: 0.93em;
+  margin-bottom: 4px;
+}
+.related-details span {
+  margin-right: 10px;
+}
+.related-rating {
+  font-size: 1.02em;
+  margin-bottom: 4px;
+}
+.related-rating .star {
+  color: #fcbb0b;
+  font-size: 1.15em;
+  margin-right: 4px;
+}
+.rent-btn {
+  background: #1ad4bf;
+  color: white;
+  border: none;
+  padding: 7px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.01em;
+  margin-top: 3px;
+  align-self: flex-start;
+}
+.rent-btn:hover {
+  background: #139b93;
+}
+
+  </style>
+</head>
+<body>
+     <!-- Navbar -->
+  <nav>
+    <div class="logo"><img src="images/title logo.PNG" alt="title-logo"></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+       <li>
+        <a href="javascript:void(0)" onclick="toggleDropdown()">Cars ▾</a>
+        <div id="carsDropdown" class="dropdown">
+          <a href="pickup.html">Pickup Cars</a>
+          <a href="van.html">Van Cars</a>
+          <a href="saloon.html">Saloon Cars</a>
+          <a href="offroad.html">Off Road Cars</a>
+          <a href="sports.html">Sports Cars</a>
+        </div>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+   <div class="icons">
+  <span>🔍</span>
+  <a href="cart.html" style="text-decoration: none;"><span>🛒</span></a>
+  <span>👤</span>
+</div>
+  </nav>
+<div style="margin-top: 10px; margin-left: 32px; font-size: 1.03em; color: #333;">
+        Home &rsaquo; Filter
+    </div>
+  <div class="main-flex">
+    <!-- Filter Panel -->
+    <div class="filter-panel">
+      <form>
+        <div class="filter-group">
+          <label>Rental Date:</label>
+          <input type="date">
+        </div>
+        <div class="filter-group">
+          <label>Rental Type:</label>
+          <div class="filter-row">
+            <label><input type="radio" name="rentalType"> Per hour</label>
+            <label><input type="radio" name="rentalType"> One Day</label>
+            <label><input type="radio" name="rentalType"> Monthly</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Fuel Type:</label>
+          <div class="filter-row">
+            <label><input type="checkbox"> Petrol</label>
+            <label><input type="checkbox"> Diesel</label>
+            <label><input type="checkbox"> Electric</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Car Model & year:</label>
+          <div class="filter-row">
+            <label><input type="checkbox"> 2023</label>
+            <label><input type="checkbox"> 2024</label>
+            <label><input type="checkbox"> 2025</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Transmission:</label>
+          <div class="filter-row">
+            <label><input type="radio" name="trans"> automatic</label>
+            <label><input type="radio" name="trans"> Manual</label>
+            <label><input type="radio" name="trans"> Any</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Body style:</label>
+          <div class="filter-row">
+            <label><input type="checkbox"> sedan</label>
+            <label><input type="checkbox"> wagon</label>
+            <label><input type="checkbox"> crossover</label>
+            <label><input type="checkbox"> coupe</label>
+            <label><input type="checkbox"> pickup</label>
+            <label><input type="checkbox"> Sport coupe</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Price Range:</label>
+          <div class="slider-labels">
+            <span>1k</span>
+            <!-- Add onclick event to redirect -->
+            <input type="range" id="priceRange" min="1000" max="10000" value="5000" onclick="redirectToPricing()">
+            <span>10k</span>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Car Brand:</label>
+          <div class="filter-row brand-row">
+            <label><input type="checkbox"> Mahindra</label>
+            <label><input type="checkbox"> Toyota</label>
+            <label><input type="checkbox"> Kia</label>
+            <label><input type="checkbox"> Hyundai</label>
+            <label><input type="checkbox"> Tata Motors</label>
+            <label><input type="checkbox"> Renault</label>
+            <label><input type="checkbox"> BMW</label>
+            <label><input type="checkbox"> Audi</label>
+            <label><input type="checkbox"> MB</label>
+            <label><input type="checkbox"> Jeep</label>
+            <label><input type="checkbox"> Skoda</label>
+            <label><input type="checkbox"> MG</label>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:16px;">
+          <button type="submit" class="apply-btn">Apply</button>
+        </div>
+      </form>
+    </div>
+    <!-- Related Details Panel -->
+    <div class="related-panel">
+      <div class="related-header">
+        <span>Related Details:</span>
+        <a href="#" class="view-all-link">View All</a>
+      </div>
+      <div class="related-list">
+        <!-- Item 1 -->
+        <div class="related-card">
+          <img src="images/41da191d6fbfe3fbd0b5d55d57600112 1.png" class="related-img" alt="Audi Q3">
+          <div class="related-info">
+            <div class="related-title">Audi Q3 Sportback 2025</div>
+            <div class="related-price">1,600/day</div>
+            <div class="related-details">
+              <span>4,000</span>
+              <span>Manual</span>
+              <span>7 Person</span>
+              <span>Electric</span>
+            </div>
+            <div class="related-rating">
+              <span class="star">★</span> 4.7
+            </div>
+            <button class="rent-btn">Rent Now</button>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="related-card">
+          <img src="images/image 67.png" class="related-img" alt="Ferrari 296">
+          <div class="related-info">
+            <div class="related-title">Ferrari 296 GTB 2025</div>
+            <div class="related-price">1,300/day</div>
+            <div class="related-details">
+              <span>5,000</span>
+              <span>Auto</span>
+              <span>4 Person</span>
+              <span>Electric</span>
+            </div>
+            <div class="related-rating">
+              <span class="star">★</span> 5.0
+            </div>
+            <button class="rent-btn">Rent Now</button>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="related-card">
+          <img src="images/image 70.png" class="related-img" alt="MB">
+          <div class="related-info">
+            <div class="related-title">Mercedes-Benz 2025</div>
+            <div class="related-price">1,100/day</div>
+            <div class="related-details">
+              <span>5,000</span>
+              <span>Auto</span>
+              <span>4 Person</span>
+              <span>Electric</span>
+            </div>
+            <div class="related-rating">
+              <span class="star">★</span> 5.0
+            </div>
+            <button class="rent-btn">Rent Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--footer-->
+    <footer class="footer">
+    <div class="footer-row">
+      <div class="footer-col" id="footer-know">
+        <div class="footer-heading">KNOW</div>
+        <ul class="footer-list">
+          <li>About Us</li>
+          <li>About FlexiCar</li>
+          <li>Bulk Order & Booking Events</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">TERMS & CONDITIONS</div>
+        <ul class="footer-list">
+          <li>FAQ’s</li>
+          <li>Privacy Policy</li>
+          <li>Delivery & Return Policies</li>
+        </ul>
+      </div>
+      <div class="footer-col" id="footer-contact">
+        <div class="footer-heading">CONTACT US</div>
+        <ul class="footer-contact">
+          <li>For Sale: FlexiCar@co.in</li>
+          <li>Call: +91 1234567890</li>
+          <li>For Complaints: 1800 2421 2421</li>
+          <li>Chat Time: Our Team is Available<br>
+              From Monday to Saturday from<br>
+              9.00AM to 8.00PM.
+          </li>
+          <li>For Complaints: Flexicic.com</li>
+        </ul>
+      </div>
+      <div class="footer-col footer-apps">
+        <div class="footer-heading">DOWNLOAD APP</div>
+        <img src="images/apple store.PNG" alt="App Store" />
+        <img src="images/play store.PNG" alt="Google Play" />
+      </div>
+      <div class="footer-col footer-social">
+        <div class="footer-heading">FOLLOW US</div>
+        <a href="#"><span><img src="images/instagram (1).png" height="30px" width="30px"></span></a>
+        <a href="#"><span><img src="images/twitter-black-shape.png" height="30px" width="30px alt=""></span></a>
+        <a href="#"><span><img src="images/facebook (2).png"  height="30px" width="30px alt=""></span></a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      Copyright © 2025 All Rights Reserved.
+    </div>
+  <script>
+     function redirectToPricing() {
+      // Redirect to pricing page when price range slider is clicked
+      window.location.href = 'pricing.html'; // Change to your actual pricing page URL
+    }
+  </script>
+</body>
+</html>

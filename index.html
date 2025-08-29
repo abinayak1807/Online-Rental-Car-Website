@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlexiCar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+  <style>
+   body {
+  background: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+}
+
+.mini-container {
+  display: flex;
+  align-items: center;
+  max-width: 900px;
+  margin: 40px auto 0 auto;
+  justify-content: space-between;
+}
+
+.mini-details {
+  max-width: 430px;
+}
+
+.mini-details h2 {
+  font-size: 2em;
+  font-weight: bold;
+  margin: 0 0 3px 0;
+}
+
+.mini-subtitle {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.mini-details p {
+  line-height: 1.58;
+  font-size: 1.05em;
+  color: #222;
+  margin-bottom: 22px;
+}
+
+.explore-btn {
+  background-color: #18c5e0;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 30px;
+  font-size: 1.02em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.explore-btn:hover {
+  background-color: #109dbd;
+}
+
+/* Image Section Alignment */
+.mini-images {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 22px;
+}
+
+.main-img {
+  width: 170px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px #eceaec;
+}
+
+.side-imgs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.side-img {
+  width: 108px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px #eceaec;
+}
+.bmw2-container {
+  display: flex;
+  align-items: center;
+  max-width: 900px;
+  margin: 48px auto 0 auto;
+  gap: 38px;
+}
+
+.bmw2-images-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 150px 150px;
+  gap: 18px;
+}
+
+.bmw2-main-img {
+  grid-row: 1 / span 2;
+  grid-column: 1 / 2;
+  width: 170px;
+  height: 318px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px #eceaec;
+}
+
+.bmw2-side-img {
+  width: 150px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #eceaec;
+}
+
+.bmw2-side-img:first-of-type {
+  grid-row: 1 / 2;
+  grid-column: 2 / 3;
+}
+
+.bmw2-side-img:last-of-type {
+  grid-row: 2 / 3;
+  grid-column: 2 / 3;
+}
+
+.bmw2-details {
+  max-width: 410px;
+}
+
+.bmw2-details h2 {
+  font-size: 2em;
+  font-weight: bold;
+  margin: 0 0 6px 0;
+}
+
+.bmw2-subtitle {
+  font-size: 1.08em;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.bmw2-details p {
+  line-height: 1.58;
+  font-size: 1.05em;
+  color: #222;
+  margin-bottom: 22px;
+}
+
+.bmw2-btn {
+  background-color: #18c5e0;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 30px;
+  font-size: 1.02em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+.bmw2-btn:hover {
+  background-color: #109dbd;
+}
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><img src="images/title logo.PNG" alt="title-logo"></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+       <li>
+        <a href="javascript:void(0)" onclick="toggleDropdown()">Cars ▾</a>
+        <div id="carsDropdown" class="dropdown">
+          <a href="pickup.html">Pickup Cars</a>
+          <a href="van.html">Van Cars</a>
+          <a href="saloon.html">Saloon Cars</a>
+          <a href="offroad.html">Off Road Cars</a>
+          <a href="sports.html">Sports Cars</a>
+        </div>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="icons">
+  <span>🔍</span>
+  <a href="cart.html" style="text-decoration: none;"><span>🛒</span></a>
+  <span>👤</span>
+</div>
+
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1 class="car-title" id="carName">MAHINDRA</h1>
+
+    <div class="car-image">
+      <span class="nav-btn prev" onclick="prevCar()">Previous</span>
+      <img id="carImg" src="https://i.imgur.com/9YxXJ7l.png" alt="Car">
+      <span class="nav-btn next" onclick="nextCar()">Next</span>
+
+      <!-- Extra circle rings -->
+      <div class="circle-ring ring1"></div>
+      <div class="circle-ring ring2"></div>
+      <div class="circle-ring ring3"></div>
+    </div>
+  </div>
+
+
+  <!-- Features -->
+    <div class="features">
+      <div class="feature-card">
+        <h3>⚙ Transmission</h3>
+        <p><b>Manual</b> – Gives you full control over gear shifts, ideal for performance driving.</p>
+      </div>
+      <div class="feature-card">
+        <h3>⛽ Energy Mode</h3>
+        <p><b>Petrol</b> – Smooth, quiet performance with quick acceleration.</p>
+      </div>
+      <div class="feature-card">
+        <h3>👥 Seating Capacity</h3>
+        <p><b>5 Adults</b> – Comfortably seats up to 5 passengers, perfect for families or groups.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!--search box-->
+  <div class="outer-box">
+    <form>
+      <div class="input-box">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="departure">Departure</label>
+            <span class="input-icon"><i class="fa fa-location-dot"></i></span>
+            <input class="form-input" type="text" id="departure" value="Coimbatore, Tirupur">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="return-location">Return Location</label>
+            <span class="input-icon"><i class="fa fa-location-dot"></i></span>
+            <input class="form-input" type="text" id="return-location" value="Coimbatore, Tirupur">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="pickup-date">Pickup Date Time</label>
+            <span class="input-icon"><i class="fa fa-calendar"></i></span>
+            <input class="form-input" type="datetime-local" id="pickup-date" value="2025-05-01T12:00">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="return-date">Return Date Time</label>
+            <span class="input-icon"><i class="fa fa-calendar"></i></span>
+            <input class="form-input" type="datetime-local" id="return-date" value="2025-05-05T23:00">
+          </div>
+        </div>
+      </div>
+      <div class="search-box">
+        <button type="submit" class="search-btn" onclick="window.location.href='saloon.html'">Search</button>
+      </div>
+    </form>
+  </div>
+  <!--car brand-->
+    <div class="brand-section">
+    <h2>Explore Trusted Car Brands</h2>
+    <p>Rides you know, Brands you trust.</p>
+    <div class="brand-row">
+      <div class="brand-card">
+        <img class="car-img" src="images/image 32.png" alt="Audi Car">
+        <div class="brand-logo">
+          <img src="https://cdn.worldvectorlogo.com/logos/audi-9.svg" onclick="window.location.href='sport.html'" alt="Audi Logo">
+        </div>
+      </div>
+      <div class="brand-card">
+        <img class="car-img" src="images/q3-exterior-right-front-three-quarter-93480 1.png" onclick="window.location.href='offroad.html'" alt="Jeep Car">
+        <div class="brand-logo">
+          <span>Jeep</span>
+        </div>
+      </div>
+      <div class="brand-card">
+        <img class="car-img" src="images/gla-facelift-exterior-right-front-three-quarter-3 1.png"onclick="window.location.href='saloon.html'" alt="Mercedes Car">
+        <div class="brand-logo">
+          <img src="https://cdn.worldvectorlogo.com/logos/mercedes-benz-9.svg" alt="Mercedes Logo">
+        </div>
+      </div>
+      <div class="brand-card">
+        <img class="car-img" src="images/image 39.png" onclick="window.location.href='van.html'" alt="Hyundai Car">
+        <div class="brand-logo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Hyundai_symbol.svg" onclick="window.location.href='pickup.html'" alt="Hyundai Logo">
+        </div>
+      </div>
+      <div class="brand-card">
+        <img class="car-img" src="images/land-rover-defender-right-front-three-quarter28 1.png" onclick="window.location.href='saloon.html'" alt="Land Rover Car">
+        <div class="brand-logo">
+          <img src="https://cdn.worldvectorlogo.com/logos/land-rover-1.svg" onclick="window.location.href='van.html'" alt="Land Rover Logo">
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--drive the way you want-->
+   <div class="styles-section">
+    <h2>Drive the Way You Want</h2>
+    <p>Your ride, your style.</p>
+    <div class="styles-grid">
+      <div class="style-card">
+        <img src="images/image 46.png" onclick="window.location.href='saloon.html'" alt="Saloon">
+        <div class="cat-name">Saloon</div>
+      </div>
+      <div class="style-card">
+        <img src="images/image 31.png" onclick="window.location.href='van.html'" alt="Suv">
+        <div class="cat-name">Suv</div>
+      </div>
+      <div class="style-card">
+        <img src="images/image 33.png" onclick="window.location.href='saloon.html'" alt="Van">
+        <div class="cat-name">Van</div>
+      </div>
+      <div class="style-card">
+        <img src="images/Frame 427319107.png" onclick="window.location.href='offroad.html'" alt="Pickup">
+        <div class="cat-name">Pickup</div>
+      </div>
+      <div class="style-card">
+        <img src="images/image 36.png" onclick="window.location.href='saloon.html'" alt="Spots">
+        <div class="cat-name">Spots</div>
+      </div>
+      <div class="style-card">
+        <img src="images/image 37.png" onclick="window.location.href='sports.html'" alt="Off Road">
+        <div class="cat-name">Off Road</div>
+      </div>
+      <div class="style-card">
+        <img src="images/image 28.png" onclick="window.location.href='saloon.html'" alt="Hatchback">
+        <div class="cat-name">Hatchback</div>
+      </div>
+      <div class="style-card">
+        <img src="images/image 38.png" onclick="window.location.href='pickup.html'" alt="Roster">
+        <div class="cat-name">Roster</div>
+      </div>
+    </div>
+  </div>
+  <!--popular cars-->
+    <div class="popular-section">
+    <h2>Popular Cars, Ready to Drive</h2>
+    <p>These cars are in demand &nbsp; don’t wait, book today!</p>
+    <div class="feature-row">
+      <div class="feature-details">
+        <div class="ca-title">Audi Q7</div>
+        <div class="car-subtitle">Command Attention, Drive Prestige.</div>
+        <div class="car-description">
+          The Audi Q7 is where power meets elegance. With bold design, advanced technology, and the confidence of quattro all-wheel drive, it offers a driving experience that’s both luxurious and thrilling. Spacious, sophisticated, and unmistakably Audi—this is the SUV that redefines what it means to arrive.
+        </div>
+        <button class="explore-btn" onclick="window.location.href='saloon.html'">Explore</button>
+      </div>
+      <div class="feature-images">
+        <img class="large" src="images/Frame 427319046.png" alt="Audi Q7">
+        <img src="images/Frame 427319072.png" alt="Wheel">
+        <img src="images/Frame 427319048.png" alt="Steering Wheel">
+      </div>
+    </div>
+  </div>
+<div class="bmw2-container">
+  <div class="bmw2-images-grid">
+    <img src="images/Frame 427319065.png" alt="BMW M2 Front" class="bmw2-main-img">
+    <img src="images/Frame 427319068.png" alt="BMW logo" class="bmw2-side-img">
+    <img src="images/Frame 427319067.png" alt="BMW wheel" class="bmw2-side-img">
+  </div>
+  <div class="bmw2-details">
+    <h2>BMW M2</h2>
+    <div class="bmw2-subtitle"><b>Pure Power, Perfect Control.</b></div>
+    <p>
+      The new BMW M2 is a compact powerhouse built for purists. With a turbocharged inline-6 engine, rear-wheel drive, and aggressive M styling, it delivers raw performance and precise handling in every turn. From the track to the street, the M2 is engineered for those who crave the ultimate driving thrill—without compromise.
+    </p>
+    <button class="bmw2-btn" onclick="window.location.href='saloon.html'">Explore</button>
+  </div>
+</div>
+
+   
+   <div class="mini-container">
+  <div class="mini-details">
+    <h2>MINI Cooper</h2>
+    <div class="mini-subtitle"><b>Iconic Style, Electrifying Spirit.</b></div>
+    <p>
+      The 2025 MINI Cooper blends classic charm with cutting-edge innovation. With its unmistakable design, agile handling, and advanced digital cockpit, it's more than a car—it's an attitude. Whether you're zipping through city streets or hitting the open road, the new MINI delivers big fun in a compact package.
+    </p>
+    <button class="explore-btn" onclick="window.location.href='saloon.html'">Explore</button>
+  </div>
+  <div class="mini-images">
+    <img src="images/Frame 427319073.png" alt="MINI Cooper Front" class="main-img">
+    <div class="side-imgs">
+      <img src="images/Frame 427319071.png" alt="MINI Controls" class="side-img">
+      <img src="images/Frame 427319070.png" alt="MINI Speedometer" class="side-img">
+    </div>
+  </div>
+</div>
+
+  <!--logo-->
+  <div class="img"><img src="images/logoo.PNG" alt="logo"></div>
+  <!--our customers-->
+  <div class="carousel-section">
+    <h2>What Our Customers Say</h2>
+    <p>Trusted by Drivers Everywhere.</p>
+
+    <div class="carousel-row">
+
+      <!-- Review 1 -->
+      <div class="testimonial-col">
+        <div id="msg0" class="msg-panel">
+          I rented a BMW for a weekend road trip, and the whole process was seamless. The car was in perfect condition, and I'll definitely rent again.
+          <br><span class="msg-name">Ravena</span>
+          <span class="msg-stars">★★★★★</span>
+        </div>
+        <div class="carousel-img-card" onclick="toggleTestimonial(0)">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="Customer 1">
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="testimonial-col">
+        <div id="msg1" class="msg-panel">
+          The MINI Cooper I rented was the perfect city car—fun to drive and easy to park. Great experience from start to finish!
+          <br><span class="msg-name">Agalya</span>
+          <span class="msg-stars">★★★★★</span>
+        </div>
+        <div class="carousel-img-card" onclick="toggleTestimonial(1)">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Customer 2">
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="testimonial-col">
+        <div id="msg2" class="msg-panel">
+          Adorable wholesale toy shop with high quality, independently made bikes and toys. Very friendly staff as well. A must stop with little ones when in Bath.
+          <br><span class="msg-name">Muthu Ravi</span>
+          <span class="msg-stars">★★★★★</span>
+        </div>
+        <div class="carousel-img-card" onclick="toggleTestimonial(2)">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Customer 3">
+        </div>
+      </div>
+
+    </div>
+<div class="dots">
+  <div class="divider">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="diamond-stack">
+      <div class="diamond-outer"></div>
+      <div class="diamond-mid"></div>
+      <div class="diamond-inner"></div>
+      <div class="diamond-center"></div>
+    </div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+  </div>
+  </div>
+  <!--faq-->
+  <div class="faq-container">
+    <div class="faq-title">Frequently Asked Questions</div>
+    <div class="faq-subtitle">
+      Everything You Need to Know Before You Hit the Road
+    </div>
+    <ul class="faq-list">
+      <li class="faq-item">
+        <button class="faq-question">
+          <span>What do I need to rent a car?</span>
+          <span class="faq-arrow">&#9662;</span>
+        </button>
+        <div class="faq-answer">
+          You need a valid driver’s license, a credit card, and must meet the minimum age requirements set by the rental company.
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-question">
+          <span>Can I rent a specific car model?</span>
+          <span class="faq-arrow">&#9662;</span>
+        </button>
+        <div class="faq-answer">
+          Rental companies offer specific categories; you may request a model, but availability is not guaranteed.
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-question">
+          <span>Is insurance included in the rental price?</span>
+          <span class="faq-arrow">&#9662;</span>
+        </button>
+        <div class="faq-answer">
+          Basic insurance is usually included, but additional coverage options may be available for purchase.
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-question">
+          <span>Can I return the car at a different location?</span>
+          <span class="faq-arrow">&#9662;</span>
+        </button>
+        <div class="faq-answer">
+          Yes, many rental companies offer one-way rentals but may charge an extra fee.
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-question">
+          <span>What happens if I need to cancel my reservation?</span>
+          <span class="faq-arrow">&#9662;</span>
+        </button>
+        <div class="faq-answer">
+          Cancellation policies vary; check your booking confirmation or contact customer service for details.
+        </div>
+      </li>
+    </ul>
+  </div>
+  <!--footer-->
+    <footer class="footer">
+    <div class="footer-row">
+      <div class="footer-col" id="footer-know">
+        <div class="footer-heading">KNOW</div>
+        <ul class="footer-list">
+          <li>About Us</li>
+          <li>About FlexiCar</li>
+          <li>Bulk Order & Booking Events</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">TERMS & CONDITIONS</div>
+        <ul class="footer-list">
+          <li>FAQ’s</li>
+          <li>Privacy Policy</li>
+          <li>Delivery & Return Policies</li>
+        </ul>
+      </div>
+      <div class="footer-col" id="footer-contact">
+        <div class="footer-heading">CONTACT US</div>
+        <ul class="footer-contact">
+          <li>For Sale: FlexiCar@co.in</li>
+          <li>Call: +91 1234567890</li>
+          <li>For Complaints: 1800 2421 2421</li>
+          <li>Chat Time: Our Team is Available<br>
+              From Monday to Saturday from<br>
+              9.00AM to 8.00PM.
+          </li>
+          <li>For Complaints: Flexicic.com</li>
+        </ul>
+      </div>
+      <div class="footer-col footer-apps">
+        <div class="footer-heading">DOWNLOAD APP</div>
+        <img src="images/apple store.PNG" alt="App Store" />
+        <img src="images/play store.PNG" alt="Google Play" />
+      </div>
+      <div class="footer-col footer-social">
+        <div class="footer-heading">FOLLOW US</div>
+        <a href="#"><span><img src="images/instagram (1).png" height="30px" width="30px"></span></a>
+        <a href="#"><span><img src="images/twitter-black-shape.png" height="30px" width="30px alt=""></span></a>
+        <a href="#"><span><img src="images/facebook (2).png"  height="30px" width="30px alt=""></span></a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      Copyright © 2025 All Rights Reserved.
+    </div>
+<script>
+  const cars = [
+    { name: "MAHINDRA", img: "images/image 7 1.png", color: "#b0b0b0", cardColor: "rgba(176,176,176,0.2)", bg: "#3e3e3e" },
+    { name: "TATA",     img: "images/image 6 2.png", color: "#fbc02d", cardColor: "rgba(251,192,45,0.2)", bg: "#fff176" },
+    { name: "MG",       img: "images/b6vno0b_1636739 1 1.png", color: "#8d6e63", cardColor: "rgba(141,110,99,0.2)", bg: "#a1887f" },
+    { name: "SKODA",    img: "images/image 3 1.png", color: "#81c784", cardColor: "rgba(129,199,132,0.2)", bg: "#a5d6a7" },
+    { name: "MARUTI",   img: "images/car blue.png", color: "#2196f3", cardColor: "rgba(33,150,243,0.2)", bg: "#64b5f6" }
+  ];
+
+  let current = 0;
+
+  function showCar(index) {
+    document.getElementById("carName").innerText = cars[index].name;
+    document.getElementById("carName").style.color = cars[index].color;
+    document.getElementById("carImg").src = cars[index].img;
+
+    document.querySelectorAll(".feature-card").forEach(card => {
+      card.style.background = cars[index].cardColor;
+      card.style.border = `1px solid ${cars[index].color}`;
+    });
+
+    document.querySelector(".page-wrapper").style.background = cars[index].bg;
+  }
+
+  function nextCar() {
+    current = (current + 1) % cars.length;
+    showCar(current);
+  }
+  function prevCar() {
+    current = (current - 1 + cars.length) % cars.length;
+    showCar(current);
+  }
+
+  showCar(current);
+
+   function toggleTestimonial(idx) {
+      const panels = document.querySelectorAll('.msg-panel');
+      panels.forEach((panel, i) => {
+        if (i === idx) {
+          panel.classList.toggle('active'); // toggle clicked panel
+        } else {
+          panel.classList.remove('active'); // hide others
+        }
+      });
+    }
+
+        document.querySelectorAll('.faq-question').forEach(btn => {
+      // Single-click toggles answer
+      btn.addEventListener('click', function(e) {
+        // Prevent double-click from triggering single click when redirecting
+        if (e.detail === 2) return;
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+      });
+      // Double-click redirects to contact page
+      btn.addEventListener('dblclick', function() {
+        window.location.href = 'contact.html'; // update with your contact page URL
+      });
+    });
+
+     // Single-click any "KNOW" column item redirects to about page
+    document.getElementById('footer-know').addEventListener('dblclick', function() {
+      window.location.href = 'about.html'; // your about page URL
+    });
+    // Double-click anywhere in the "CONTACT US" column redirects to contact page
+    document.getElementById('footer-contact').addEventListener('dblclick', function() {
+      window.location.href = 'contact.html'; // your contact page URL
+    });
+</script>
+
+</body>
+</html>

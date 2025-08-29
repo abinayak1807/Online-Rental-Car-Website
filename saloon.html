@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+  <style>
+    /* Container */
+    .containerz {
+      max-width: 1150px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 28px 20px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .header span {
+      font-size: 1.05em;
+      color: #000;
+      font-weight: 500;
+    }
+    .filter-btn {
+      background: #eef4ff;
+      border: none;
+      color: #000; /* black text */
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    /* Car Card */
+    .car-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .car-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+    .car-body {
+      padding: 12px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .car-title {
+      font-weight: 600;
+      font-size: 1em;
+      color: #000;
+      margin-bottom: 4px;
+    }
+    .car-price {
+      font-size: 1.1em;
+      color: #00b4d8; /* keep blue for price */
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* Meta info */
+    .car-meta {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 6px;
+      font-size: 0.85em;
+      color: #000;
+      margin-bottom: 10px;
+    }
+    .car-meta span {
+      background: #f6f6f6;
+      padding: 5px 6px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    /* Rating + Button */
+    .car-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .rating {
+      color: #FFD700;
+      font-weight: bold;
+      font-size: 0.95em;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .rent-btn {
+      background: #00b4d8;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 16px;
+      cursor: pointer;
+      font-size: 0.95em;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .rent-btn:hover {
+      background: #0090af;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 35px auto 10px auto;
+      gap: 10px;
+    }
+    .page, .dots {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: #000;
+      cursor: pointer;
+    }
+    .page.active {
+      background: #93e2e4;
+      color: #000;
+      font-weight: 600;
+    }
+
+    
+    /* Flip effect container */
+.car-card {
+  perspective: 1000px; /* enables 3D */
+}
+
+.car-card img {
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+/* On hover */
+.car-card:hover img {
+  transform: rotateY(180deg);
+}
+
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><img src="images/title logo.PNG" alt="title-logo"></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+       <li>
+        <a href="javascript:void(0)" onclick="toggleDropdown()">Cars ▾</a>
+        <div id="carsDropdown" class="dropdown">
+          <a href="pickup.html">Pickup Cars</a>
+          <a href="van.html">Van Cars</a>
+          <a href="saloon.html">Saloon Cars</a>
+          <a href="offroad.html">Off Road Cars</a>
+          <a href="sports.html">Sports Cars</a>
+        </div>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="icons">
+  <span>🔍</span>
+  <a href="cart.html" style="text-decoration: none;"><span>🛒</span></a>
+  <span>👤</span>
+</div>
+  </nav>
+
+  <!-- Cars Section -->
+  <div class="containerz">
+    <div class="header">
+      <span>Home > Cars > Saloon Cars</span>
+      <button class="filter-btn" onclick="window.location.href='filter.html'">Filter ⚙️</button>
+    </div>
+
+    <div class="card-grid" id="carGrid"></div>
+  </div>
+
+  <div class="pagination">
+    <span class="page active">1</span>
+    <span class="page">2</span>
+    <span class="page">3</span>
+    <span class="dots">...</span>
+    <span class="page">20</span>
+  </div>
+<!--footer-->
+    <footer class="footer">
+    <div class="footer-row">
+      <div class="footer-col" id="footer-know">
+        <div class="footer-heading">KNOW</div>
+        <ul class="footer-list">
+          <li>About Us</li>
+          <li>About FlexiCar</li>
+          <li>Bulk Order & Booking Events</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">TERMS & CONDITIONS</div>
+        <ul class="footer-list">
+          <li>FAQ’s</li>
+          <li>Privacy Policy</li>
+          <li>Delivery & Return Policies</li>
+        </ul>
+      </div>
+      <div class="footer-col" id="footer-contact">
+        <div class="footer-heading">CONTACT US</div>
+        <ul class="footer-contact">
+          <li>For Sale: FlexiCar@co.in</li>
+          <li>Call: +91 1234567890</li>
+          <li>For Complaints: 1800 2421 2421</li>
+          <li>Chat Time: Our Team is Available<br>
+              From Monday to Saturday from<br>
+              9.00AM to 8.00PM.
+          </li>
+          <li>For Complaints: Flexicic.com</li>
+        </ul>
+      </div>
+      <div class="footer-col footer-apps">
+        <div class="footer-heading">DOWNLOAD APP</div>
+        <img src="images/apple store.PNG" alt="App Store" />
+        <img src="images/play store.PNG" alt="Google Play" />
+      </div>
+      <div class="footer-col footer-social">
+        <div class="footer-heading">FOLLOW US</div>
+        <a href="#"><span><img src="images/instagram (1).png" height="30px" width="30px"></span></a>
+        <a href="#"><span><img src="images/twitter-black-shape.png" height="30px" width="30px alt=""></span></a>
+        <a href="#"><span><img src="images/facebook (2).png"  height="30px" width="30px alt=""></span></a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      Copyright © 2025 All Rights Reserved.
+    </div>
+
+
+  <script>
+   const cars = [
+  {
+    title: "Mahindra Fortuner 2025",
+    price: "1,480",
+    meta: ["7,000km", "Auto", "7 Person", "Electric"],
+    rating: 4.7,
+    image: "images/image 51.png"
+  },
+  {
+    title: "wets Wagen Maxima 2024",
+    price: "2,300",
+    meta: ["4,000km", "Manual", "4 Person", "Electric"],
+    rating: 4.9,
+    image: "images/image 52.png"
+  },
+  {
+    title: "Skoda Kodiaq Platinum 2025",
+    price: "1,200",
+    meta: ["5,000km", "Auto", "4 Person", "Electric"],
+    rating: 5.0,
+    image: "images/image 55.png"
+  },
+  {
+    title: "Toyota Fortuner 2023",
+    price: "1,800",
+    meta: ["4,000km", "Manual", "7 Person", "Electric"],
+    rating: 4.7,
+    image: "images/image 56.png"
+  },
+  {
+    title: "Nissan Maxima 2025",
+    price: "2,300",
+    meta: ["8,000km", "Auto", "5 Person", "Electric"],
+    rating: 4.9,
+    image: "images/image 57.png"
+  },
+  {
+    title: "bmw Z Platinum 2025",
+    price: "1,900",
+    meta: ["5,000km", "Auto", "4 Person", "Electric"],
+    rating: 5.0,
+    image: "images/image 50.png"
+  }
+];
+
+
+    const grid = document.getElementById("carGrid");
+    cars.forEach(car => {
+      const card = document.createElement("div");
+      card.className = "car-card";
+      card.innerHTML = `
+        <img src="${car.image}" alt="${car.title}">
+        <div class="car-body">
+          <div class="car-title">${car.title}</div>
+          <div class="car-price">${car.price}/day</div>
+          <div class="car-meta">
+            ${car.meta.map(m => `<span>${m}</span>`).join("")}
+          </div>
+          <div class="car-footer">
+            <div class="rating">⭐ ${car.rating}</div>
+            <button class="rent-btn">Rent Now</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

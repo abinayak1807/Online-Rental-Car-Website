@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+  <style>
+    :root{
+      --card:#fff; --ink:#101114; --muted:#5b6470; --line:#e7e9ee;
+      --brand:#0bb4d8; --star:#FFD166; --chip:#f6f7fb;
+    }
+    body{margin:0;background:#fafbff;color:var(--ink);font:16px/1.4 Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;}
+    .wrap{max-width:1120px;margin:40px auto;padding:0 16px;}
+    .crumbs{font-weight:600;color:#2b2f36;margin-bottom:18px;}
+    .layout{
+      display:grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* Left: title + gallery */
+    .title{font-size:34px;letter-spacing:.3px;margin:6px 0 16px;}
+    .gallery{
+      background:var(--card);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center;
+      box-shadow:0 10px 30px rgba(16,17,20,.06);
+    }
+    .thumbs{display:flex;flex-direction:column;gap:12px}
+    .thumbs img{width:56px;height:120px;object-fit:cover;border-radius:12px;cursor:pointer;opacity:.9;border:2px solid transparent}
+    .thumbs img.active{border-color:var(--brand);opacity:1}
+    .main{flex:1;display:flex;justify-content:center}
+    .main img{width:100%;max-width:520px;height:300px;object-fit:cover;border-radius:16px}
+
+    .dots{display:flex;gap:10px;justify-content:center;margin:14px 0 6px}
+    .dot{width:8px;height:8px;border-radius:50%;background:#cfd5e2;border:none;cursor:pointer}
+    .dot.is{background:#7aa7ff}
+
+    /* Right: specs */
+    .panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .spec{
+      background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:92px;
+    }
+    .spec h4{margin:0 0 6px 0;font-size:13px;color:var(--muted);font-weight:700}
+    .spec div{font-weight:600}
+
+    /* Price row */
+    .buy{
+      display:flex;align-items:center;gap:18px;margin-top:16px;flex-wrap:wrap;
+    }
+    .rating{display:flex;align-items:center;gap:6px;font-weight:700}
+    .rating i{color:var(--star)}
+    .price{font-weight:800;font-size:26px}
+    .price small{font-weight:600;color:var(--muted);font-size:14px;margin-left:4px}
+    .cta{margin-left:auto;background:var(--brand);color:#fff;border:none;border-radius:10px;padding:12px 26px;font-weight:800;cursor:pointer}
+
+    /* More info banner */
+    .more{background:#eef3ff;border:1px solid #e1e7ff;border-radius:16px;margin-top:28px;padding:22px;font-weight:700}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .layout{grid-template-columns:1fr;gap:18px}
+      .title{font-size:28px}
+      .main img{height:260px}
+    }
+
+    /* Other cars section */
+    .ccontainer {max-width: 950px;margin: 32px auto;}
+    .info-section {margin-bottom: 18px;}
+    .info-header {
+      border: 1px solid #dcdce6;border-radius: 12px 12px 0 0;
+      padding: 8px 18px;background: #f7f7fb;font-weight: 600;font-size: 1rem;
+    }
+    .info-box {
+      border: 1px solid #dcdce6;border-radius: 0 0 12px 12px;
+      background: #f7f7fb;height: 70px;padding: 8px;
+    }
+    .other-cars-header {font-weight: bold;font-size: 1.07rem;margin-bottom: 15px;margin-top: 28px;}
+   .cars-row {
+  display: flex;
+  gap: 20px;              /* spacing between each card */
+  overflow-x: auto;
+  padding: 0 10px 12px;   /* left + right padding so cards don't touch edges */
+  scroll-snap-type: x mandatory;
+}
+
+.cardd {
+  flex: none;
+  min-width: 220px;
+  width: 225px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #eceae5;
+  padding: 15px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  scroll-snap-align: start; /* keeps cards aligned neatly when scrolling */
+}
+
+    .card img {width: 100%;height: 90px;object-fit: cover;border-radius: 10px;margin-bottom: 9px;}
+    .card-title {font-size: 1.06em;text-align: center;margin-bottom: 4px;font-weight: 600;}
+    .card-price {font-size: 1.22em;font-weight: bold;margin-bottom: 2px;}
+    .per-day {font-size: 0.96em;color: #888;font-weight: normal;margin-left: 3px;}
+    .card-details {
+      font-size: 0.92em;color: #666;margin-bottom: 10px;display: flex;
+      justify-content: space-between;width: 100%;padding: 0 4px;gap: 7px;
+    }
+    .card-footer {display: flex;justify-content: space-between;align-items: center;gap: 12px;width: 100%;}
+    .star {color: #ffb700;font-size: 1.13em;font-weight: bold;}
+    .rent-btn {
+      background: #29d1cc;color: #fff;border: none;border-radius: 8px;
+      padding: 7px 17px;font-size: 0.99em;font-weight: 600;cursor: pointer;transition: background 0.2s;
+    }
+    .rent-btn:hover {background: #22b5ae;}
+  </style>
+</head>
+<body>
+    <!-- Navbar -->
+  <nav>
+    <div class="logo"><img src="images/title logo.PNG" alt="title-logo"></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+       <li>
+        <a href="javascript:void(0)" onclick="toggleDropdown()">Cars ▾</a>
+        <div id="carsDropdown" class="dropdown">
+          <a href="pickup.html">Pickup Cars</a>
+          <a href="van.html">Van Cars</a>
+          <a href="saloon.html">Saloon Cars</a>
+          <a href="offroad.html">Off Road Cars</a>
+          <a href="sports.html">Sports Cars</a>
+        </div>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="icons">
+  <span>🔍</span>
+  <a href="cart.html" style="text-decoration: none;"><span>🛒</span></a>
+  <span>👤</span>
+</div>
+
+  </nav>
+
+  <div class="wrap">
+    <div class="crumbs">Home > Cars > Booking</div>
+
+    <div class="layout">
+      <!-- Left column -->
+      <section>
+        <h1 id="carTitle" class="title"></h1>
+
+        <div class="gallery">
+          <div class="thumbs" id="thumbs"></div>
+          <div class="main" id="mainImg"></div>
+          <div class="thumbs" id="thumbsRight"></div>
+        </div>
+
+        <div class="dots" id="dots"></div>
+
+        <div class="buy">
+          <div class="rating"><i>⭐</i><span id="ratingVal"></span></div>
+          <div class="price"><span id="priceVal"></span><small>/day</small></div>
+          <button class="cta" id="ctaBtn">Rent a Car</button>
+        </div>
+      </section>
+
+      <!-- Right column -->
+      <aside>
+        <div class="panel">
+          <div class="spec"><h4>Gear Box</h4><div id="specGear"></div></div>
+          <div class="spec"><h4>Fuel</h4><div id="specFuel"></div></div>
+          <div class="spec"><h4>Doors</h4><div id="specDoors"></div></div>
+          <div class="spec"><h4>Air Conditioner</h4><div id="specAC"></div></div>
+          <div class="spec"><h4>Seats</h4><div id="specSeats"></div></div>
+          <div class="spec"><h4>Distance</h4><div id="specDistance"></div></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="more">More Information</div>
+  </div>
+
+  <div class="ccontainer">
+    <div class="info-section">
+      <div class="info-header">More Information</div>
+      <div class="info-box"></div>
+    </div>
+    <div class="other-cars-header">Other Cars</div>
+    <div class="cars-row">
+      <div class="cardd">
+        <img src="images/Frame 427319108.png" onclick="window.location.href='saloon.html'" alt="Skoda Kodiaq Platinum 2025">
+        <div class="card-title">Skoda Kodiaq Platinum 2025</div>
+        <div class="card-price">1,900<span class="per-day">/day</span></div>
+        <div class="card-details">
+          <span>7 Seats</span><span>Auto</span><span>6 Person</span>
+        </div>
+        <div class="card-footer"><span class="star">⭐ 5.0</span><button class="rent-btn">Rent Now</button></div>
+      </div>
+      <div class="cardd">
+        <img src="images/Frame 427319109.png" onclick="window.location.href='saloon.html'" alt="Nissan Maxima Platinum 2024">
+        <div class="card-title">Nissan Maxima Platinum 2024</div>
+        <div class="card-price">2,300<span class="per-day">/day</span></div>
+        <div class="card-details">
+          <span>7 Seats</span><span>Auto</span><span>6 Person</span>
+        </div>
+        <div class="card-footer"><span class="star">⭐ 4.9</span><button class="rent-btn">Rent Now</button></div>
+      </div>
+      <div class="cardd">
+        <img src="images/compass-exterior-right-front-three-quarter-78 1.png" onclick="window.location.href='saloon.html'" alt="Skoda Kodiaq Platinum 2025">
+        <div class="card-title">Skoda Kodiaq Platinum 2025</div>
+        <div class="card-price">1,800<span class="per-day">/day</span></div>
+        <div class="card-details">
+          <span>7 Seats</span><span>Auto</span><span>6 Person</span>
+        </div>
+        <div class="card-footer"><span class="star">⭐ 5.0</span><button class="rent-btn">Rent Now</button></div>
+      </div>
+    </div>
+  </div>
+<!--footer-->
+    <footer class="footer">
+    <div class="footer-row">
+      <div class="footer-col" id="footer-know">
+        <div class="footer-heading">KNOW</div>
+        <ul class="footer-list">
+          <li>About Us</li>
+          <li>About FlexiCar</li>
+          <li>Bulk Order & Booking Events</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">TERMS & CONDITIONS</div>
+        <ul class="footer-list">
+          <li>FAQ’s</li>
+          <li>Privacy Policy</li>
+          <li>Delivery & Return Policies</li>
+        </ul>
+      </div>
+      <div class="footer-col" id="footer-contact">
+        <div class="footer-heading">CONTACT US</div>
+        <ul class="footer-contact">
+          <li>For Sale: FlexiCar@co.in</li>
+          <li>Call: +91 1234567890</li>
+          <li>For Complaints: 1800 2421 2421</li>
+          <li>Chat Time: Our Team is Available<br>
+              From Monday to Saturday from<br>
+              9.00AM to 8.00PM.
+          </li>
+          <li>For Complaints: Flexicic.com</li>
+        </ul>
+      </div>
+      <div class="footer-col footer-apps">
+        <div class="footer-heading">DOWNLOAD APP</div>
+        <img src="images/apple store.PNG" alt="App Store" />
+        <img src="images/play store.PNG" alt="Google Play" />
+      </div>
+      <div class="footer-col footer-social">
+        <div class="footer-heading">FOLLOW US</div>
+        <a href="#"><span><img src="images/instagram (1).png" height="30px" width="30px"></span></a>
+        <a href="#"><span><img src="images/twitter-black-shape.png" height="30px" width="30px alt=""></span></a>
+        <a href="#"><span><img src="images/facebook (2).png"  height="30px" width="30px alt=""></span></a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      Copyright © 2025 All Rights Reserved.
+    </div>
+  <script>
+    const carData = {
+      title: "Toyota Fortuner 2023",
+      images: [
+        "images/Frame 427319107.png",
+        "images/Frame 427319099.png",
+        "images/Frame 427319100.png",
+        "images/Frame 427319107.png"
+      ],
+      specs: {
+        gear: "Manual/Automat",
+        fuel: "Petrol",
+        doors: "4",
+        ac: "Yes",
+        seats: "7",
+        distance: "1500"
+      },
+      rating: 5.0,
+      pricePerDay: "1,800"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Title
+    $("carTitle").textContent = carData.title;
+
+    // Thumbs (left/right) + dots
+    const left = carData.images.slice(1, 2);
+    const right = carData.images.slice(2, 3);
+    $("thumbs").innerHTML = left.map((src, i) =>
+      `<img class="thumb" src="${src}" data-idx="${i+1}" alt="thumb">`
+    ).join("");
+    $("thumbsRight").innerHTML = right.map((src, i) =>
+      `<img class="thumb" src="${src}" data-idx="${i+2}" alt="thumb">`
+    ).join("");
+    $("dots").innerHTML = carData.images.map((_, i) =>
+      `<button class="dot" data-idx="${i}"></button>`
+    ).join("");
+
+    // Specs
+    $("specGear").textContent = carData.specs.gear;
+    $("specFuel").textContent = carData.specs.fuel;
+    $("specDoors").textContent = carData.specs.doors;
+    $("specAC").textContent = carData.specs.ac;
+    $("specSeats").textContent = carData.specs.seats;
+    $("specDistance").textContent = carData.specs.distance;
+
+    // Rating + Price
+    $("ratingVal").textContent = carData.rating.toFixed(1);
+    $("priceVal").textContent = carData.pricePerDay;
+
+    // Update main image + active states
+    function setMain(idx){
+      $("mainImg").innerHTML = `<img src="${carData.images[idx]}" alt="${carData.title} ${idx+1}">`;
+
+      // Update dots
+      document.querySelectorAll(".dot").forEach(d=>d.classList.remove("is"));
+      const d = document.querySelector(`.dot[data-idx="${idx}"]`);
+      if(d) d.classList.add("is");
+
+      // Update thumbs
+      document.querySelectorAll(".thumb").forEach(t=>t.classList.remove("active"));
+      const t = document.querySelector(`.thumb[data-idx="${idx}"]`);
+      if(t) t.classList.add("active");
+    }
+
+    // Init first image
+    setMain(0);
+
+    // Click handling
+    document.addEventListener("click", (e)=>{
+      const t = e.target;
+      if (t.matches(".thumb")) {
+        setMain(Number(t.dataset.idx));
+      }
+      if (t.matches(".dot")) {
+        setMain(Number(t.dataset.idx));
+      }
+    });
+  </script>
+</body>
+</html>

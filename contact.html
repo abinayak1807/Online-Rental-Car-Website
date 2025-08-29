@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+<style>
+.containers {
+    display: flex;
+    max-width: 1000px;
+    margin: 60px auto 0 auto;
+    gap: 40px;
+}
+.left-panel {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.header-image {
+    width: 315px;
+    height: 210px;
+    border-radius: 18px;
+    object-fit: cover;
+    margin-bottom: 24px;
+    background: #ccc;
+}
+.tab-group {
+    width: 280px;
+    margin-bottom: 10px;
+}
+.tab {
+    background: #f4f7ff;
+    border-radius: 7px;
+    text-align: center;
+    font-weight: 600;
+    padding: 12px;
+    margin-bottom: 4px;
+}
+.card {
+    width: 280px;
+    background: #f4f7ff;
+    border-radius: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 13px 18px;
+}
+.card .icon {
+    background: #1e8aae;
+    color: #fff;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35em;
+}
+.card-details {
+    font-size: 0.98em;
+}
+.card-details b {
+    font-size: 1em;
+    font-weight: 600;
+}
+.right-panel {
+    flex: 1 1 340px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px #e6eaf0;
+    padding: 32px 38px;
+    min-width: 340px;
+}
+.right-panel h2 {
+    font-size: 1.13em;
+    letter-spacing: .03em;
+    margin-bottom: 18px;
+}
+.form-fields {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+.form-fields input {
+    flex: 1;
+    padding: 10px 10px;
+    border: 1.1px solid #d2d8e6;
+    border-radius: 7px;
+    font-size: 1em;
+    background: #f8fafb;
+}
+.form-fields input::placeholder { color: #8b99ae; }
+.form-fields.email-num {
+    margin-bottom: 9px;
+}
+.subject-options {
+    margin-bottom: 18px;
+}
+.subject-options label {
+    margin-right: 16px;
+    font-size: 1em;
+    font-weight: 500;
+    color: #5a6273;
+}
+textarea {
+    width: 100%;
+    min-height: 80px;
+    resize: vertical;
+    padding: 10px;
+    border-radius: 7px;
+    border: 1.1px solid #d2d8e6;
+    font-size: 1em;
+    margin-bottom: 18px;
+    background: #f8fafb;
+}
+.submit-btn {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    padding: 14px 0;
+    background: #18c3da;
+    color: #fff;
+    font-size: 1.17em;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px #d7ebf1;
+    transition: background .2s;
+}
+.submit-btn:hover {
+    background: #14a5b5;
+}
+@media (max-width:850px) {
+    .container { flex-direction: column; gap: 36px; }
+    .left-panel, .right-panel { min-width: unset; }
+}
+</style>
+</head>
+<body>
+      <!-- Navbar -->
+  <nav>
+    <div class="logo"><img src="images/title logo.PNG" alt="title-logo"></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+       <li>
+        <a href="javascript:void(0)" onclick="toggleDropdown()">Cars ▾</a>
+        <div id="carsDropdown" class="dropdown">
+          <a href="pickup.html">Pickup Cars</a>
+          <a href="van.html">Van Cars</a>
+          <a href="saloon.html">Saloon Cars</a>
+          <a href="offroad.html">Off Road Cars</a>
+          <a href="sports.html">Sports Cars</a>
+        </div>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="icons">
+  <span>🔍</span>
+  <a href="cart.html" style="text-decoration: none;"><span>🛒</span></a>
+  <span>👤</span>
+</div>
+  </nav>
+
+
+      <div style="margin-top: 10px; margin-left: 32px; font-size: 1.03em; color: #333;">
+        Home &rsaquo; Contact Us
+    </div>
+    <div class="containers">
+<div class="containers">
+    <div class="left-panel">
+        <img class="header-image" src="images/Frame 427319104.png" alt="Contact Header">
+        <div class="tab-group">
+            <div class="tab">Contact</div>
+            <div class="tab">Locations</div>
+        </div>
+        <div class="card">
+            <div class="icon">&#128172;</div>
+            <div class="card-details">
+                <b>Business Hours</b><br>
+                Chat Time: Our Team Is Available From Monday to Saturday from 9.00AM to 8.00PM
+            </div>
+        </div>
+    </div>
+    <div class="right-panel">
+        <h2>Details</h2>
+        <form>
+            <div class="form-fields">
+                <input type="text" name="first" placeholder="First Name" required>
+                <input type="text" name="last" placeholder="Last Name" required>
+            </div>
+            <div class="form-fields email-num">
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="tel" name="number" placeholder="Number">
+            </div>
+            <div class="subject-options">
+                <label><input type="radio" name="subject" value="General" checked> General Inquiry</label>
+                <label><input type="radio" name="subject" value="Call Request"> Call Request</label>
+                <label><input type="radio" name="subject" value="Complaint"> Complaint</label>
+                <label><input type="radio" name="subject" value="Information"> Information</label>
+            </div>
+            <textarea name="message" placeholder="Message"></textarea>
+            <button class="submit-btn" type="button" onclick="window.location.href='index.html'">Submit</button>
+        </form>
+    </div>
+</div>
+</div>
+
+<!--footer-->
+    <footer class="footer">
+    <div class="footer-row">
+      <div class="footer-col" id="footer-know">
+        <div class="footer-heading">KNOW</div>
+        <ul class="footer-list">
+          <li>About Us</li>
+          <li>About FlexiCar</li>
+          <li>Bulk Order & Booking Events</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">TERMS & CONDITIONS</div>
+        <ul class="footer-list">
+          <li>FAQ’s</li>
+          <li>Privacy Policy</li>
+          <li>Delivery & Return Policies</li>
+        </ul>
+      </div>
+      <div class="footer-col" id="footer-contact">
+        <div class="footer-heading">CONTACT US</div>
+        <ul class="footer-contact">
+          <li>For Sale: FlexiCar@co.in</li>
+          <li>Call: +91 1234567890</li>
+          <li>For Complaints: 1800 2421 2421</li>
+          <li>Chat Time: Our Team is Available<br>
+              From Monday to Saturday from<br>
+              9.00AM to 8.00PM.
+          </li>
+          <li>For Complaints: Flexicic.com</li>
+        </ul>
+      </div>
+      <div class="footer-col footer-apps">
+        <div class="footer-heading">DOWNLOAD APP</div>
+        <img src="images/apple store.PNG" alt="App Store" />
+        <img src="images/play store.PNG" alt="Google Play" />
+      </div>
+      <div class="footer-col footer-social">
+        <div class="footer-heading">FOLLOW US</div>
+        <a href="#"><span><img src="images/instagram (1).png" height="30px" width="30px"></span></a>
+        <a href="#"><span><img src="images/twitter-black-shape.png" height="30px" width="30px alt=""></span></a>
+        <a href="#"><span><img src="images/facebook (2).png"  height="30px" width="30px alt=""></span></a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      Copyright © 2025 All Rights Reserved.
+    </div>
+    <script>
+         // Single-click any "KNOW" column item redirects to about page
+    document.getElementById('footer-know').addEventListener('dblclick', function() {
+      window.location.href = 'about.html'; // your about page URL
+    });
+    // Double-click anywhere in the "CONTACT US" column redirects to contact page
+    document.getElementById('footer-contact').addEventListener('dblclick', function() {
+      window.location.href = 'contact.html'; // your contact page URL
+    });
+    </script>
+</body>
+</html>

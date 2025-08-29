@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Us</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+<style>
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #fff;
+    margin: 0;
+}
+.breadcrumb {
+    margin-top: 36px;
+    margin-left: 48px;
+    font-size: 1.22em;
+    color: #161616;
+    letter-spacing: 0.01em;
+}
+.section-container {
+    display: flex;
+    align-items: flex-start;
+    max-width: 1100px;
+    margin: 58px auto 0 auto;
+    gap: 68px;
+}
+.left-block {
+    flex: 0 0 410px;
+}
+.left-image {
+    width: 410px;
+    height: 350px;
+    background: #f4f4f4;
+    object-fit: cover;
+    border-radius: 28px;
+    display: block;
+    position: relative;
+}
+.right-block {
+    flex: 1 1 420px;
+    margin-top: 12px;
+}
+.right-block h1 {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 22px;
+    margin-top: 0;
+}
+.right-block p {
+    font-size: 1.21em;
+    line-height: 1.48;
+    color: #272727;
+    margin: 0;
+    letter-spacing: 0.014em;
+}
+@media (max-width: 900px) {
+    .section-container {
+        flex-direction: column;
+        gap: 38px;
+        max-width: 98%;
+    }
+    .left-block, .left-image {
+        width: 100%;
+        max-width: 430px;
+        margin: 0 auto;
+        display: block;
+    }
+}
+.why-section {
+    max-width: 1280px;
+    margin: 60px auto 0 auto;
+    text-align: center;
+}
+.why-section h2 {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 36px;
+    margin-top: 0;
+}
+.cards-row {
+    display: flex;
+    justify-content: center;
+    gap: 38px;
+    margin-bottom: 18px;
+}
+.card-item {
+    background: #f4f4ff;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px #eaebf2;
+    width: 345px;
+    min-height: 335px;
+    text-align: left;
+    padding-bottom: 12px;
+    border: 2.2px solid #eaeaf4;
+}
+.card-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 18px 18px 0 0;
+    display: block;
+}
+.card-desc {
+    padding: 18px 20px 0 20px;
+}
+.card-desc h3 {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 11px;
+    margin-top: 0;
+}
+.card-desc p {
+    font-size: 1.08em;
+    line-height: 1.5;
+    margin: 0;
+    color: #2b2b35;
+}
+@media (max-width:1100px) {
+    .cards-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+    }
+    .card-item {
+        width: 98vw;
+        max-width: 430px;
+    }
+}
+.stats-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 60px 0 32px 0;
+    gap: 140px;
+    width: 100%;
+}
+.stat-block {
+    text-align: center;
+}
+.stat-number {
+    color: #17b9d6;
+    font-size: 4em;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+.stat-label {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #151515;
+}
+@media (max-width:900px) {
+    .stats-section { gap: 48px; }
+    .stat-number { font-size: 2.5em; }
+    .stat-label { font-size: 1.05em; }
+}
+@media (max-width:600px) {
+    .stats-section {
+        flex-direction: column;
+        gap: 38px;
+    }
+}
+
+.how-works-container {
+    max-width: 980px;
+    margin: 65px auto 0 auto;
+    text-align: center;
+}
+.how-works-container h2 {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 11px;
+    margin-top: 0;
+}
+.how-works-container .subtitle {
+    font-size: 1.10em;
+    color: #444;
+    margin-bottom: 24px;
+    margin-top: 0;
+    line-height: 1.4;
+}
+.how-works-content {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 8px;
+}
+.steps-list {
+    flex: 0 0 270px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.work-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: #f6f4ff;
+    border-radius: 12px;
+    padding: 12px 13px;
+    box-shadow: 0 3px 9px #e7eaf8;
+}
+.work-step img {
+    width: 54px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+.step-title {
+    font-size: 1.08em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.step-desc {
+    font-size: 0.97em;
+    color: #222;
+    margin-bottom: 0;
+}
+.steps-image {
+    flex: 0 0 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.steps-image img {
+    width: 350px;
+    height: 350px;
+    border-radius: 27px;
+    object-fit: cover;
+    box-shadow: 0 4px 14px #e7eaf8;
+}
+@media (max-width:900px) {
+    .how-works-content { flex-direction: column; gap: 28px; }
+    .steps-image img { width: 98vw; max-width: 350px; }
+    .steps-list { max-width: 350px; margin: 0 auto;}
+}
+</style>
+</head>
+<body>
+        <!-- Navbar -->
+  <nav>
+    <div class="logo"><img src="images/title logo.PNG" alt="title-logo"></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+       <li>
+        <a href="javascript:void(0)" onclick="toggleDropdown()">Cars ▾</a>
+        <div id="carsDropdown" class="dropdown">
+          <a href="pickup.html">Pickup Cars</a>
+          <a href="van.html">Van Cars</a>
+          <a href="saloon.html">Saloon Cars</a>
+          <a href="offroad.html">Off Road Cars</a>
+          <a href="sports.html">Sports Cars</a>
+        </div>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="icons">
+  <span>🔍</span>
+  <a href="cart.html" style="text-decoration: none;"><span>🛒</span></a>
+  <span>👤</span>
+</div>
+  </nav>
+
+    <div class="breadcrumb">
+        Home &rsaquo; About
+    </div>
+    <div class="section-container">
+        <div class="left-block">
+            <!-- Use your logo and image here -->
+            <img class="left-image" src="images/Frame 427319106.png" alt="Team/Company photo">
+        </div>
+        <div class="right-block">
+            <h1>Who We Are</h1>
+            <p>
+                At Stradaluxe, we provide a wide range of rental vehicles to suit every journey and lifestyle. From compact city cars and family-friendly SUVs to rugged off-roaders and premium luxury sedans, our diverse fleet is designed to meet your exact needs. Whether you're commuting, road tripping, or arriving in style, we make car rental simple, flexible, and reliable backed by quality service and full time support.
+            </p>
+        </div>
+    </div>
+     <div class="why-section">
+        <h2>Why Choose Us</h2>
+        <div class="cards-row">
+            <div class="card-item">
+                <img src="images/Frame 427319111.png" alt="Customer Support">
+                <div class="card-desc">
+                    <h3>Customer Support</h3>
+                    <p>Our dedicated customer support team is available only emergency time 24h to assist you with any questions or concerns, ensuring a smooth rental experience.</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <img src="images/Frame 427319112.png" alt="Affordable Rates">
+                <div class="card-desc">
+                    <h3>Affordable Rates</h3>
+                    <p>We offer competitive and transparent pricing, ensuring you get the best value for your rental without any hidden fees.</p>
+                </div>
+            </div>
+            <div class="card-item">
+                <img src="images/Frame 427319054.png" alt="No Hidden Charges">
+                <div class="card-desc">
+                    <h3>No Hidden Charges</h3>
+                    <p>We believe in transparency, so our pricing is clear from the start. No hidden charges, no unexpected costs just honest, upfront rental rates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Stats Section -->
+<div class="stats-section">
+    <div class="stat-block">
+        <div class="stat-number">20k+</div>
+        <div class="stat-label">Happy customers</div>
+    </div>
+    <div class="stat-block">
+        <div class="stat-number">150+</div>
+        <div class="stat-label">Count of cars</div>
+    </div>
+    <div class="stat-block">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Years of experince</div>
+    </div>
+</div>
+<!-- How it works Section -->
+<div class="how-works-container">
+    <h2>How it woks</h2>
+    <p class="subtitle">
+        Booking a Premier car has never been easier. Our streamlined process <br>
+        makes it simple for you to book and enjoy your vehicle of choice online.
+    </p>
+    <div class="how-works-content">
+        <div class="steps-list">
+            <div class="work-step">
+                <img src="images/Rectangle 95.png" alt="Choose Car">
+                <div>
+                    <div class="step-title">Choose Your Car</div>
+                    <div class="step-desc">Browse our wide selection from economy to premium. Pick the perfect car for your needs.</div>
+                </div>
+            </div>
+            <div class="work-step">
+                <img src="images/Rectangle 96.png" alt="Book Online">
+                <div>
+                    <div class="step-title">Book Online</div>
+                    <div class="step-desc">Select dates, location, and extras. Complete your booking in just a few clicks.</div>
+                </div>
+            </div>
+            <div class="work-step">
+                <img src="images/Rectangle 94.png" alt="Enjoy Your Ride">
+                <div>
+                    <div class="step-title">Enjoy your ride</div>
+                    <div class="step-desc">Pickup the car at your location at the scheduled time & enjoy hassle-free driving.</div>
+                </div>
+            </div>
+        </div>
+        <div class="steps-image">
+            <img src="images/Frame 427319070.png" alt="Speedometer" />
+        </div>
+    </div>
+</div>
+<!--footer-->
+    <footer class="footer">
+    <div class="footer-row">
+      <div class="footer-col" id="footer-know">
+        <div class="footer-heading">KNOW</div>
+        <ul class="footer-list">
+          <li>About Us</li>
+          <li>About FlexiCar</li>
+          <li>Bulk Order & Booking Events</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">TERMS & CONDITIONS</div>
+        <ul class="footer-list">
+          <li>FAQ’s</li>
+          <li>Privacy Policy</li>
+          <li>Delivery & Return Policies</li>
+        </ul>
+      </div>
+      <div class="footer-col" id="footer-contact">
+        <div class="footer-heading">CONTACT US</div>
+        <ul class="footer-contact">
+          <li>For Sale: FlexiCar@co.in</li>
+          <li>Call: +91 1234567890</li>
+          <li>For Complaints: 1800 2421 2421</li>
+          <li>Chat Time: Our Team is Available<br>
+              From Monday to Saturday from<br>
+              9.00AM to 8.00PM.
+          </li>
+          <li>For Complaints: Flexicic.com</li>
+        </ul>
+      </div>
+      <div class="footer-col footer-apps">
+        <div class="footer-heading">DOWNLOAD APP</div>
+        <img src="images/apple store.PNG" alt="App Store" />
+        <img src="images/play store.PNG" alt="Google Play" />
+      </div>
+      <div class="footer-col footer-social">
+        <div class="footer-heading">FOLLOW US</div>
+        <a href="#"><span><img src="images/instagram (1).png" height="30px" width="30px"></span></a>
+        <a href="#"><span><img src="images/twitter-black-shape.png" height="30px" width="30px alt=""></span></a>
+        <a href="#"><span><img src="images/facebook (2).png"  height="30px" width="30px alt=""></span></a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      Copyright © 2025 All Rights Reserved.
+    </div>
+    <script>
+         // Single-click any "KNOW" column item redirects to about page
+    document.getElementById('footer-know').addEventListener('dblclick', function() {
+      window.location.href = 'about.html'; // your about page URL
+    });
+    // Double-click anywhere in the "CONTACT US" column redirects to contact page
+    document.getElementById('footer-contact').addEventListener('dblclick', function() {
+      window.location.href = 'contact.html'; // your contact page URL
+    });
+    </script>
+</body>
+</html>
